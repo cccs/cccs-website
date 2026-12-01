@@ -6,6 +6,7 @@ def article_summary(item, separator=/<!-- *break *-->/)
     return parse_markdown(item[:intro])
   end
   # Try to extract marked teaser from article
+  item = @items[item.identifier]
   summary,body = item.compiled_content.split(separator)
   if (body)
     return summary

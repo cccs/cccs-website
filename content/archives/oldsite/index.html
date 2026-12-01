@@ -3,7 +3,7 @@ title: Archiv der alten Webseite
 kind: emptyrow
 ---
 <%
-archive = @items.select { |i| (i[:kind]=='wikiarchive') && i.identifier.start_with?(item.identifier) }.sort { |a,b| a[:title] <=> b[:title] }
+archive = @items.select { |i| (i[:kind]=='wikiarchive') && i.identifier.to_s.start_with?(item.identifier.to_s) }.sort { |a,b| a[:title] <=> b[:title] }
 %>
 <div class="span12">
   <h1>Archiv der alten Webseite</h1>
@@ -16,7 +16,7 @@ archive = @items.select { |i| (i[:kind]=='wikiarchive') && i.identifier.start_wi
 <div class="span4">
   <ul>
   <% slice.each do |i| %>
-    <li><a href="<%= i.path() %>"><%= i[:title] %></a></li>
+    <li><a href="<%= item_path(i) %>"><%= i[:title] %></a></li>
   <% end %>
   </ul>
 </div>

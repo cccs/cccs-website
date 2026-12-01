@@ -1,4 +1,4 @@
-FROM ruby:2-bullseye
+FROM ruby:4.0
 COPY Gemfile* /tmp/
 RUN cd /tmp && bundle install && rm Gemfile*
 RUN apt-get update && apt-get install -y rsync git && rm -rf /var/lib/apt/lists/*

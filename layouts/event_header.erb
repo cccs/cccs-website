@@ -1,7 +1,7 @@
                 <header class="event">
                   <% if heading %>
                   <% if link %>
-                  <<%= heading %> itemprop="name"><a itemProp="url" href="<%= item.path() %>"><%= item[:title] %></a></<%= heading %>>
+                  <<%= heading %> itemprop="name"><a itemProp="url" href="<%= item_path(item) %>"><%= item[:title] %></a></<%= heading %>>
                   <% else %>
                   <<%= heading %> itemprop="name"><%= item[:title] %></<%= heading %>>
                   <% end %>
@@ -64,8 +64,8 @@
                     <% if @items["#{@item.identifier}aushang/"] || @items["#{@item.identifier}flyer/"] %>
                     <li class="fas fa-bullhorn commaseparated" title="Aushang, Flyer, etc.">
                       <ul>
-                        <% if @items["#{@item.identifier}aushang/"] %><li><a href="<%= @items["#{@item.identifier}aushang/"].path %>">Aushang (PDF)</a></li><%end%>
-                        <% if @items["#{@item.identifier}flyer/"] %><li><a href="<%= @items["#{@item.identifier}flyer/"].path %>">Flyer (PDF)</a></li><%end%>
+                        <% if @items["#{@item.identifier}aushang/"] %><li><a href="<%= item_path(@items["#{@item.identifier}aushang/"]) %>">Aushang (PDF)</a></li><%end%>
+                        <% if @items["#{@item.identifier}flyer/"] %><li><a href="<%= item_path(@items["#{@item.identifier}flyer/"]) %>">Flyer (PDF)</a></li><%end%>
                       </ul>
                     </li>
                     <% end %>

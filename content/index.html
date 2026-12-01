@@ -68,11 +68,11 @@ feed:
   <div class="span6">
     <div class="well well-large">
       <article itemscope itemtype="http://schema.org/EducationEvent">
-        <h1><a href="<%= upcomingEvents[0].path() %>">Nächster Vortrag</a></h1>
+        <h1><a href="<%= item_path(upcomingEvents[0]) %>">Nächster Vortrag</a></h1>
         <%= render 'event_header', :item => upcomingEvents[0], :heading => false, :link => false %>
-        <% if upcomingEvents[0].path() %>
+        <% if item_path(upcomingEvents[0]) %>
         <p>
-          <a itemprop="url" href="<%= upcomingEvents[0].path() %>">Weitere Informationen</a>
+          <a itemprop="url" href="<%= item_path(upcomingEvents[0]) %>">Weitere Informationen</a>
         </p>
         <% end %>
         <p>
@@ -107,7 +107,7 @@ feed:
         <div class="span8">
         <%= render 'item_intro', :item => item, :extended => true %>
           <p>
-          <a itemprop="blogPost" href="<%= item.path() %>">Zum Artikel</a>
+          <a itemprop="blogPost" href="<%= item_path(item) %>">Zum Artikel</a>
         </div>
       </div>
       <% end %>

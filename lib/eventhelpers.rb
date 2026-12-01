@@ -1,5 +1,5 @@
 def get_events(includePlaceholders = false)
-  items.select { |i| (i[:kind]=='event') && (i.identifier.start_with?('/events') || (includePlaceholders && i.identifier.start_with?('/_data/platzhalter'))) }
+  items.select { |i| (i[:kind]=='event') && (i.identifier.to_s.start_with?('/events') || (includePlaceholders && i.identifier.to_s.start_with?('/_data/platzhalter'))) }
 end
 
 def generate_event_pages()
@@ -9,7 +9,7 @@ def generate_event_pages()
 end
 
 def get_activities()
-  items.select { |i| (i[:kind]=='event') && i.identifier.start_with?('/activities') }
+  items.select { |i| (i[:kind]=='event') && i.identifier.to_s.start_with?('/activities') }
 end
 
 def generate_activity_pages()
@@ -19,7 +19,7 @@ def generate_activity_pages()
 end
 
 def get_regulars_tables()
-  items.select { |i| (i[:kind]=='event') && i.identifier.start_with?('/_data/stammtisch/') }
+  items.select { |i| (i[:kind]=='event') && i.identifier.to_s.start_with?('/_data/stammtisch/') }
 end
 
 def get_public_events()

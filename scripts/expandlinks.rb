@@ -42,7 +42,7 @@ def follow_url(url, maxdepth=5)
 end
 
 
-if ! File.exists?(ARGV[0])
+if ! File.exist?(ARGV[0])
   puts('File not found')
   raise Exception
 end

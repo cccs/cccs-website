@@ -14,8 +14,8 @@ filter: erb
     <% end %>
     <% if e[:url] %>
     <a href="<%= e[:url] %>"><%= e[:title] %></a>
-    <% elsif e.identifier.start_with?("/events") or e.identifier.start_with?("/activities") %>
-    <a href="<%= e.path %>"><%= e[:title] %></a>
+    <% elsif e.identifier.to_s.start_with?("/events") or e.identifier.to_s.start_with?("/activities") %>
+    <a href="<%= item_path(e) %>"><%= e[:title] %></a>
     <% else %>
     <%= e[:title] %>
     <% end %>

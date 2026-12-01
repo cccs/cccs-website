@@ -1,8 +1,8 @@
 def path_section(item, n=1)
-  if (n==1 && item.path=='/') then
+  if (n==1 && item_path(item)=='/') then
     'main'
   else
-    sections = item.identifier.split('/')
+    sections = item.identifier.to_s.split('/')
     if (n<sections.size)
       sections[n]
     else

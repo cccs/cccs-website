@@ -44,10 +44,10 @@ def generate_twitter_archive_pages()
     else
       ""
     end
-    @items << Nanoc::Item.new(
+    @items.create(
       "<%= render 'twitter_archive', :month => '#{monthlist[i]}' #{linkprev} #{linknext} %>",
       { :title => "Twitterarchiv #{split_yearmonth(monthlist[i])[1]} #{split_yearmonth(monthlist[i])[2]}", :kind => "fullpage" },
-      "/archives/twitter/#{monthlist[i]}/")
+      Nanoc::Identifier.new("/archives/twitter/#{monthlist[i]}/", type: :legacy))
   }
 end
 

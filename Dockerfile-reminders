@@ -4,7 +4,7 @@ COPY toot /toot
 RUN cd /toot && cargo build
 
 
-FROM ruby:3-bullseye
+FROM ruby:4.0
 COPY --from=toot /toot/target/debug/toot /usr/local/bin/
 RUN gem install t && gem install ri_cal
 COPY scripts/send-reminder-tweets.sh /usr/local/bin/

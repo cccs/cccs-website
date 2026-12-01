@@ -5,7 +5,7 @@
     <div class="span8">
     <%= render 'item_intro', :item => item, :extended => true %>
      <p>
-     <a itemprop="blogPost" href="<%= item.path() %>">Zum Artikel</a>
+     <a itemprop="blogPost" href="<%= item_path(item) %>">Zum Artikel</a>
      <hr>
     </div>
     <% end %>

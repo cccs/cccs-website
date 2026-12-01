@@ -5,11 +5,14 @@ require 'rubygems'
 require 'bundler/setup'
 
 require 'yaml'
+require 'date'
+require 'time'
+require 'open-uri'
 require 'feedjira'
 
 
 def getBlogroll(blogroll_file)
-  blogroll_raw = YAML.load_file(blogroll_file)
+  blogroll_raw = YAML.safe_load_file(blogroll_file, permitted_classes: [Date, DateTime, Time])
   blogroll = { }
   blogroll_raw['blogroll'].each { |blog| blogroll[blog['feed']]=blog['user'] }
   blogroll
@@ -20,8 +23,8 @@ blogroll_file = ARGV[0]
 blogposts_file = ARGV[1]
 
 # Read existing data
-blogposts = if File.exists?(blogposts_file)
-              YAML.load_file(blogposts_file)
+blogposts = if File.exist?(blogposts_file)
+              YAML.safe_load_file(blogposts_file, permitted_classes: [Date, DateTime, Time])
             else
               { }
             end
@@ -39,7 +42,7 @@ posturls = blogposts['blogposts'].map { |post| post['url'] }
 # Read feeds, add feed data
 blogroll.keys.each do |url|
   begin
-    f = Feedjira::Feed.fetch_and_parse(url)
+    f = Feedjira.parse(URI.open(url, &:read))
     f.entries.each do |posting|
       if !posturls.include?(posting.url)
         postdata = { }

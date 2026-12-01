@@ -8,5 +8,5 @@ excerptproc = Proc.new do |article|
 end
 %><%= atom_feed :limit => 10,
   :excerpt_proc => excerptproc,
-  :icon => "#{site.config[:base_url]}/img/atom-icon.png",
-  :logo => "#{site.config[:base_url]}/img/atom-logo.png" %>
+  :icon => "#{@config[:base_url]}/img/atom-icon.png",
+  :logo => "#{@config[:base_url]}/img/atom-logo.png" %>

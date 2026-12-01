@@ -10,7 +10,7 @@
         <%= render 'event_header', :item => item, :heading => 'h2', :link => true %>
       </article>
       <p>
-      <a href="<%= item.path() %>">Zum Artikel</a>
+      <a href="<%= item_path(item) %>">Zum Artikel</a>
       <hr>
   </div>
     <% end %>
@@ -25,7 +25,7 @@
         <%= render 'event_header', :item => item, :heading => 'h2', :link => true %>
       </article>
       <p>
-      <a href="<%= item.path() %>">Zum Artikel</a>
+      <a href="<%= item_path(item) %>">Zum Artikel</a>
       <hr>
     </div>
     <% end %>
@@ -38,7 +38,7 @@
         <%= render 'event_header', :item => item, :heading => 'h1', :link => true %>
       </article>
       <p>
-      <a href="<%= item.path() %>">Zum Artikel</a>
+      <a href="<%= item_path(item) %>">Zum Artikel</a>
       <hr>
     </div>
     <% end %>

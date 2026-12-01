@@ -22,9 +22,9 @@ def generate_yearly_archive(articles, date_attribute, basepath, title, templaten
     else
       ""
     end
-    @items << Nanoc::Item.new(
+    @items.create(
       "<%= render '#{templatename}' #{linkprev} #{linknext} %>",
       attributes.merge({ :title => "#{title} #{year}", :kind => "page", :futureitems => pastfuture[0], :pastitems => pastfuture[1] }),
-      "#{basepath}/#{year}/")
+      Nanoc::Identifier.new("#{basepath}/#{year}/", type: :legacy))
   }
 end
