@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 WEBSITE_DIR=${WEBSITE_DIR:-output}
 if [[ -f "/usr/local/bundle/bin/t" ]] ; then

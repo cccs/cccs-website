@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 if [ -n "$TWITTER_USER" ] ; then
   TWITTER_USER=$1
