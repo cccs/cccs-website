@@ -30,9 +30,9 @@ cal = RiCal.Calendar do |cal|
         else
           event.url = e[:url]
         end
-      elsif e.identifier.start_with?('/events') or e.identifier.start_with?('/activities')
-        event.url = "#{@config[:base_url]}#{e.path}"
-        event.uid = Digest::SHA1.hexdigest("#{@config[:base_url]}#{e.path}")
+      elsif e.identifier.to_s.start_with?('/events') or e.identifier.to_s.start_with?('/activities')
+        event.url = "#{@config[:base_url]}#{item_path(e)}"
+        event.uid = Digest::SHA1.hexdigest("#{@config[:base_url]}#{item_path(e)}")
       end
     end
   end

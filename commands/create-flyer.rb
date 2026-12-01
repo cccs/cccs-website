@@ -5,7 +5,7 @@ description 'Create SVG file with content of given event'
 
 
 class CreateFlyer < ::Nanoc::CLI::CommandRunner
-  require 'rqrcode_png'
+  require 'rqrcode'
   require 'pathname'
 
   def get_qr(data)
@@ -14,7 +14,7 @@ class CreateFlyer < ::Nanoc::CLI::CommandRunner
     while (!qr)
       begin
         qr = RQRCode::QRCode.new(data, :size => size, :level => :l)
-      rescue RQRCode::QRCodeRunTimeError
+      rescue RQRCodeCore::QRCodeRunTimeError
         qr = nil
         size = size + 1
       end
@@ -44,7 +44,7 @@ class CreateFlyer < ::Nanoc::CLI::CommandRunner
   end
 
   def svg_to_pdf(svg_name, pdf_name)
-    system("inkscape -A #{pdf_name} #{svg_name}")
+    system('inkscape', svg_name, "--export-filename=#{pdf_name}")
   end
 
   def allow_creation(filename)
@@ -63,14 +63,15 @@ class CreateFlyer < ::Nanoc::CLI::CommandRunner
       exit 1
     end
     # Get node, check type
-    self.load_site
+    site = self.load_site
     nodename = sanitize_path(arguments[0])
-    event = self.site.items[nodename]
+    event = site.items.object_with_identifier(nodename)
     if !event
       puts "Node #{nodename} not found"
       exit 1
     end
-    if !event[:kind]=='event'
+    event_attributes = event.attributes
+    if event_attributes[:kind] != 'event'
       puts "Node #{nodename} is not an event"
       exit 1
     end
@@ -78,59 +79,61 @@ class CreateFlyer < ::Nanoc::CLI::CommandRunner
     outputdir = if arguments.length>1
                   Pathname.new(arguments[1])
                 else
-                  Pathname.new(event.attributes[:filename]).dirname
+                  Pathname.new(event_attributes[:filename]).dirname
                 end
     # Collect data
-    merge_item_location_data(event[:location], self.site.items['/_data/locations/'].attributes)
-    calculate_to_date(event)
-    self.site.compile
+    merge_item_location_data(event_attributes[:location], site.items.object_with_identifier('/_data/locations/').attributes)
+    calculate_to_date(event_attributes)
+    Nanoc::Core::Compiler.compile(site)
+    event_path = event.identifier.to_s
+    compiled_path = File.join(site.config[:output_dir], event_path.delete_prefix('/'), 'index.html')
     data = {}
-    data[:title] = event[:title]
-    data[:date] = event[:startdate]
-    data[:speakers] = event[:speakers].map { |s| if s[:affiliation] then "#{s[:name]} (#{s[:affiliation]})" else s[:name] end }
-    text = Nokogiri::HTML(event.compiled_content)
+    data[:title] = event_attributes[:title]
+    data[:date] = event_attributes[:startdate]
+    data[:speakers] = event_attributes[:speakers].map { |s| if s[:affiliation] then "#{s[:name]} (#{s[:affiliation]})" else s[:name] end }
+    text = Nokogiri::HTML(File.read(compiled_path))
     data[:text] = text.content.gsub(/\n+/,"\n")
-    data[:location_name] = [event[:location][:name]]
-    if (event[:location][:details])
-      data[:location_name] << event[:location][:details]
+    data[:location_name] = [event_attributes[:location][:name]]
+    if (event_attributes[:location][:details])
+      data[:location_name] << event_attributes[:location][:details]
     end
     data[:location_address] = []
-    if (event[:location][:strasse])
-      data[:location_address] << event[:location][:strasse]
+    if (event_attributes[:location][:strasse])
+      data[:location_address] << event_attributes[:location][:strasse]
     end
-    if (event[:location][:ort])
-      if (event[:location][:plz])
-        data[:location_address] << "#{event[:location][:plz]} #{event[:location][:ort]}"
+    if (event_attributes[:location][:ort])
+      if (event_attributes[:location][:plz])
+        data[:location_address] << "#{event_attributes[:location][:plz]} #{event_attributes[:location][:ort]}"
       else
-        data[:location_address] << event[:location][:ort]
+        data[:location_address] << event_attributes[:location][:ort]
       end
     end
-    data[:location_geo] = if (event[:location][:lon])
-                     "N #{event[:location][:lon]} E #{event[:location][:lat]}"
+    data[:location_geo] = if (event_attributes[:location][:lon])
+                     "N #{event_attributes[:location][:lon]} E #{event_attributes[:location][:lat]}"
                    else
                      ""
                    end
     data[:abstract] = text.text
-    calendar_items = self.site.items.select do |i|
-      (i[:kind]=='event') && (i[:startdate].to_datetime>event[:startdate].to_datetime) && !i.identifier.start_with?('/_data/stammtisch/')
-    end.sort { |a,b| a[:startdate].to_datetime <=> b[:startdate].to_datetime }
+    calendar_items = site.items.select do |i|
+      (i.attributes[:kind]=='event') && (i.attributes[:startdate].to_datetime>event_attributes[:startdate].to_datetime) && !i.identifier.to_s.start_with?('/_data/stammtisch/')
+    end.sort { |a,b| a.attributes[:startdate].to_datetime <=> b.attributes[:startdate].to_datetime }
     data[:calendar] = calendar_items[0..5].map do |i|
-      if i[:startdate].instance_of?(Date)
-        "#{i[:startdate].strftime("%d.%m.%Y")}: #{i[:title]}"
+      if i.attributes[:startdate].instance_of?(Date)
+        "#{i.attributes[:startdate].strftime("%d.%m.%Y")}: #{i.attributes[:title]}"
       else
-        "#{i[:startdate].strftime("%d.%m.%Y, %H:%M")}h: #{i[:title]}"
+        "#{i.attributes[:startdate].strftime("%d.%m.%Y, %H:%M")}h: #{i.attributes[:title]}"
       end
     end
     # Generate qr code
     vevent = []
     vevent << "BEGIN:VEVENT"
-    vevent << "SUMMARY:#{event[:title]}"
-    vevent << "DTSTART:#{event[:startdate].getutc.strftime("%Y%m%dT%H%M%SZ")}"
-    vevent << "DTEND:#{event[:enddate].getutc.strftime("%Y%m%dT%H%M%SZ")}"
+    vevent << "SUMMARY:#{event_attributes[:title]}"
+    vevent << "DTSTART:#{event_attributes[:startdate].getutc.strftime("%Y%m%dT%H%M%SZ")}"
+    vevent << "DTEND:#{event_attributes[:enddate].getutc.strftime("%Y%m%dT%H%M%SZ")}"
     vevent << "LOCATION:#{data[:location_name].join(", ")}"
-    vevent << "DESCRIPTION:Weitere Infos: #{site.config[:base_url]}#{event.path()}"
+    vevent << "DESCRIPTION:Weitere Infos: #{site.config[:base_url]}#{event_path}"
     vevent << "END:VEVENT"
-    data[:qr_img] = get_qr(vevent.join("\n")).to_img
+    data[:qr_img] = get_qr(vevent.join("\n")).as_png(module_px_size: 1, border_modules: 0)
     # Filenames
     presse_txt = (outputdir + '_presse.txt').to_s
     aushang_svg = (outputdir + '_aushang.svg').to_s
@@ -139,14 +142,14 @@ class CreateFlyer < ::Nanoc::CLI::CommandRunner
     flyer_pdf = (outputdir + 'flyer.pdf').to_s
     # Write press txt
     if allow_creation(presse_txt)
-      process_template(self.site.items['/_data/presse/'].raw_filename(), presse_txt, data)
+      process_template(site.items.object_with_identifier('/_data/presse/').content.filename, presse_txt, data)
     end
     # Write svgs
     if allow_creation(aushang_svg)
-      process_template(self.site.items['/_data/aushang/'].raw_filename(), aushang_svg, data)
+      process_template(site.items.object_with_identifier('/_data/aushang/').content.filename, aushang_svg, data)
     end
     if allow_creation(flyer_svg)
-      process_template(self.site.items['/_data/flyer/'].raw_filename(), flyer_svg, data)
+      process_template(site.items.object_with_identifier('/_data/flyer/').content.filename, flyer_svg, data)
     end
     # Create pdfs
     if allow_creation(aushang_pdf)

@@ -5,5 +5,5 @@ def projects_by_state()
 end
 
 def project_id(project)
-  project.identifier.split('/')[2]
+  project.identifier.to_s.split('/')[2]
 end

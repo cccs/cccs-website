@@ -1,6 +1,6 @@
 <article>
   <header><% if !@h then @h='h1' end %>
-    <<%= @h %>><a href="<%= @item.path() %>"><%= @item[:title]%></a>
+    <<%= @h %>><a href="<%= item_path(@item) %>"><%= @item[:title]%></a>
 		<% if @item.attributes.has_key?(:subtitle) then %>
       <br/><small><%= @item[:subtitle] %></small>
     <% end %></<%= @h %>>
@@ -10,7 +10,7 @@
         <li><i class="fas fa-calendar-alt"></i> <time itemprop="dateCreated" datetime="<%= @item[:created_at].strftime("%Y-%m-%d") %>"><%= @item[:created_at].strftime("%d.%m.%Y") %></time></li>
         <% if @item[:author] %><li><i class="fas fa-pencil-alt"></i> <%= member_link(@item[:author]) %></li><% end %>
       <% if @item[:refers_to] %><li><i class="fas fa-cogs"></i> <a href="<%= @items[sanitize_path(@item[:refers_to])].path() %>"><%= @items[sanitize_path(@item[:refers_to])][:title] %></a></li><% end %>
-      <li><i class="fas fa-bookmark"></i> <a itemprop="url" href="<%= item.path() %>">Permalink</a></li>
+      <li><i class="fas fa-bookmark"></i> <a itemprop="url" href="<%= item_path(item) %>">Permalink</a></li>
     </ul>
     <% end %>
 	</header>

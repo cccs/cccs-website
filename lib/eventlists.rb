@@ -8,7 +8,7 @@ def expand_event_list(itemId, defaultTitle = nil, skipIfDatePresent = false)
         }
         metadata.merge!(event)
         metadata[:kind]='event'
-        @items << Nanoc::Item.new("<%= render 'event_body' %>", metadata, "#{itemId}#{n}/")
+        @items.create("<%= render 'event_body' %>", metadata, Nanoc::Identifier.new("#{itemId}#{n}/", type: :legacy))
       end
     end
   end

@@ -28,18 +28,18 @@ Die Webseite wird mit [nanoc](http://nanoc.ws/) generiert.
 
 Software-Voraussetzungen:
 
-* ruby
+* Ruby 4.0
 * bundler
 * Zum Generieren der PDF-Flyer: inkscape
 
 Sämtliche benötigten Abhängigkeiten werden durch den Aufruf von
 
-    bundle install --path vendor/bundle
+    bundle install
 
 installiert. Anschließend kann die Seite mittels
 
-    nanoc
-    nanoc view
+    bundle exec nanoc compile
+    bundle exec nanoc view
 
 übersetzt und anschließend durch einen minimalistischen Webserver lokal
 angesehen werden. Bitte beachten: Der Webserver behandelt keine
@@ -47,25 +47,6 @@ Redirect-Anweisungen, weshalb einige Links aus dem Menü nicht
 funktionieren.
 
 ### Troubleshooting
-
-#### Probleme mit nokogiri
-
-Aus Gründen scheint das bundle von Nokogiri mitunter Schwierigkeiten zu
-machen:
-
-    LoadError: cannot load such file -- nokogiri/nokogiri
-
-Lösung: Zu Nokogiri gehört eine native Bibliothek, die im falschen
-Verzeichnis des gems landet. Zunächst mittels
-
-    gem environment
-
-das Installationsverzeichnis der gems herausfinden. Innerhalb dieses
-Verzeichnis gibt es ein Unterverzeichnis `gems/nokogiri-1.6.0/lib/nokogiri`.
-Hier hineinwechslen und einen Symlink auf die Bibliothek anlegen
-(alternativ hineinkopieren).
-
-    ln -s ../../ext/nokogiri/nokogiri.so .
 
 #### Fehlendes sass-Mixin
 
@@ -232,7 +213,7 @@ Um zu einem Termin (beispielsweise `events/201301-fahrrad-illumination`)
 den zugehörigen Flyer zu erzeugen, gibt es ein spezielles
 nanoc-Kommando:
 
-    nanoc create-flyer events/201301-fahrrad-illumination
+    bundle exec nanoc create-flyer events/201301-fahrrad-illumination
 
 Dieser erzeugt im Verzeichnis des Artikels SVG- und PDF-Dateien für
 Flyer und Aushang. Meistens ist das Ergebnis adäquat, manchmal muss man
