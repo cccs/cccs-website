@@ -264,3 +264,147 @@ events:
   url: "/about/stammtisch/"
   location:
     location: shack
+- title: CCCS-Stammtisch (Rote Kapelle)
+  startdate: 2027-01-05 18:00:00.000000000 +01:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: rote-kapelle
+- title: CCCS-Stammtisch (shackspace)
+  startdate: 2027-01-20 18:00:00.000000000 +01:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: shack
+- title: CCCS-Stammtisch (Rote Kapelle)
+  startdate: 2027-02-02 18:00:00.000000000 +01:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: rote-kapelle
+- title: CCCS-Stammtisch (shackspace)
+  startdate: 2027-02-17 18:00:00.000000000 +01:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: shack
+- title: CCCS-Stammtisch (Rote Kapelle)
+  startdate: 2027-03-02 18:00:00.000000000 +01:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: rote-kapelle
+- title: CCCS-Stammtisch (shackspace)
+  startdate: 2027-03-17 18:00:00.000000000 +01:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: shack
+- title: CCCS-Stammtisch (Rote Kapelle)
+  startdate: 2027-04-06 18:00:00.000000000 +02:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: rote-kapelle
+- title: CCCS-Stammtisch (shackspace)
+  startdate: 2027-04-21 18:00:00.000000000 +02:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: shack
+- title: CCCS-Stammtisch (Rote Kapelle)
+  startdate: 2027-05-04 18:00:00.000000000 +02:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: rote-kapelle
+- title: CCCS-Stammtisch (shackspace)
+  startdate: 2027-05-19 18:00:00.000000000 +02:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: shack
+- title: CCCS-Stammtisch (Rote Kapelle)
+  startdate: 2027-06-01 18:00:00.000000000 +02:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: rote-kapelle
+- title: CCCS-Stammtisch (shackspace)
+  startdate: 2027-06-16 18:00:00.000000000 +02:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: shack
+- title: CCCS-Stammtisch (Rote Kapelle)
+  startdate: 2027-07-06 18:00:00.000000000 +02:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: rote-kapelle
+- title: CCCS-Stammtisch (shackspace)
+  startdate: 2027-07-21 18:00:00.000000000 +02:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: shack
+- title: CCCS-Stammtisch (Rote Kapelle)
+  startdate: 2027-08-03 18:00:00.000000000 +02:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: rote-kapelle
+- title: CCCS-Stammtisch (shackspace)
+  startdate: 2027-08-18 18:00:00.000000000 +02:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: shack
+- title: CCCS-Stammtisch (Rote Kapelle)
+  startdate: 2027-09-07 18:00:00.000000000 +02:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: rote-kapelle
+- title: CCCS-Stammtisch (shackspace)
+  startdate: 2027-09-15 18:00:00.000000000 +02:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: shack
+- title: CCCS-Stammtisch (Rote Kapelle)
+  startdate: 2027-10-05 18:00:00.000000000 +02:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: rote-kapelle
+- title: CCCS-Stammtisch (shackspace)
+  startdate: 2027-10-20 18:00:00.000000000 +02:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: shack
+- title: CCCS-Stammtisch (Rote Kapelle)
+  startdate: 2027-11-02 18:00:00.000000000 +01:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: rote-kapelle
+- title: CCCS-Stammtisch (shackspace)
+  startdate: 2027-11-17 18:00:00.000000000 +01:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: shack
+- title: CCCS-Stammtisch (Rote Kapelle)
+  startdate: 2027-12-07 18:00:00.000000000 +01:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: rote-kapelle
+- title: CCCS-Stammtisch (shackspace)
+  startdate: 2027-12-15 18:00:00.000000000 +01:00
+  duration: 4h
+  url: "/about/stammtisch/"
+  location:
+    location: shack
