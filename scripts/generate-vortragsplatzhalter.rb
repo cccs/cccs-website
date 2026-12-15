@@ -9,7 +9,7 @@ require 'yaml'
 
 
 def event(day, dayoffset, title)
-  startDate = Time.local(day.year, day.month, day.day + dayoffset, 19, 30, 0)
+  startDate = Time.local(day.year, day.month, day.day + dayoffset, 19, 00, 0)
   {
     'title' => title,
     'startdate' => startDate,
